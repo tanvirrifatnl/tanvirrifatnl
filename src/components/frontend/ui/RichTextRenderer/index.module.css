@@ -1,0 +1,46 @@
+.richtext h1,
+.richtext h2,
+.richtext h3,
+.richtext h4 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.richtext p {
+  margin-bottom: 1em;
+  line-height: 1.7;
+}
+
+.richtext ul,
+.richtext ol {
+  margin-bottom: 1em;
+  padding-left: 1.5em;
+}
+
+.richtext li {
+  margin-bottom: 0.25em;
+}
+
+.richtext a {
+  text-decoration: underline;
+}
+
+.richtext blockquote {
+  border-left: 3px solid;
+  padding-left: 1em;
+  margin: 1em 0;
+  opacity: 0.85;
+}
+
+.richtext img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.richtext pre {
+  overflow-x: auto;
+  padding: 1em;
+  border-radius: 4px;
+  margin: 1em 0;
+}

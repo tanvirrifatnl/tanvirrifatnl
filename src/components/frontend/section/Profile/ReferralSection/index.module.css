@@ -1,0 +1,312 @@
+.section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ---- Card ---- */
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background: var(--surface-secondary);
+}
+
+.heading {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}
+
+.headingIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.description {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* ---- Code box ---- */
+
+.codeBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--surface-primary);
+}
+
+.codeLabel {
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.codeValue {
+  flex: 1;
+  color: var(--text-primary);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: 0.05em;
+}
+
+.copyButton {
+  padding: 2px 10px;
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.copyButton:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.noCode {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: var(--text-sm);
+}
+
+/* ---- Share buttons ---- */
+
+.shareRow {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 12px;
+  border: 1px solid var(--border-primary);
+  border-radius: 6px;
+  background: var(--surface-primary);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.shareButton svg {
+  width: 14px;
+  height: 14px;
+}
+
+.shareButton:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* ---- Stats ---- */
+
+.stats {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statValue {
+  color: var(--text-primary);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+}
+
+.statLabel {
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Coupon list ---- */
+
+.couponList {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.couponRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-secondary);
+  border-radius: 6px;
+  background: var(--surface-primary);
+}
+
+.couponAmount {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.couponBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+}
+
+.coupon_pending_review {
+  background: var(--color-warning-light);
+  color: var(--color-warning-dark);
+}
+
+.coupon_approved {
+  background: var(--color-success-light);
+  color: var(--color-success-dark);
+}
+
+.coupon_issued {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-darker);
+}
+
+.coupon_rejected,
+.coupon_voided {
+  background: var(--color-danger-light);
+  color: var(--color-danger-dark);
+}
+
+/* ---- Referral list toggle ---- */
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.toggleArrow {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ---- Referral list ---- */
+
+.referralList {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.referralRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-secondary);
+  border-radius: 6px;
+  background: var(--surface-primary);
+}
+
+.referralInfo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.referralName {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.referralDate {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.referralBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.invited {
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+}
+
+.registered {
+  background: var(--color-info-light);
+  color: var(--color-info-dark);
+}
+
+.qualified {
+  background: var(--color-warning-light);
+  color: var(--color-warning-dark);
+}
+
+.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-darker);
+}
+
+.closed {
+  background: var(--color-success-light);
+  color: var(--color-success-dark);
+}
+
+.reward {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.disqualified,
+.rejected,
+.expired {
+  background: var(--color-danger-light);
+  color: var(--color-danger-dark);
+}
+
+.unknown {
+  background: var(--surface-tertiary);
+  color: var(--text-secondary);
+}

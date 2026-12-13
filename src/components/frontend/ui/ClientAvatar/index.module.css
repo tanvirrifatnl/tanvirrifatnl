@@ -1,0 +1,74 @@
+.avatar {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--client-avatar-size);
+  height: var(--client-avatar-size);
+  overflow: hidden;
+  flex: 0 0 auto;
+  border-radius: var(--radius-full);
+  background: transparent;
+  font-weight: var(--font-bold);
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.xs {
+  --client-avatar-size: 24px;
+  font-size: 0.68rem;
+}
+
+.sm {
+  --client-avatar-size: 34px;
+  font-size: 0.78rem;
+}
+
+.md {
+  --client-avatar-size: 44px;
+  font-size: 0.92rem;
+}
+
+.lg {
+  --client-avatar-size: 64px;
+  font-size: 1.25rem;
+}
+
+.xl {
+  --client-avatar-size: 92px;
+  font-size: 1.75rem;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials,
+.fallbackIcon {
+  position: relative;
+  z-index: 0;
+}
+
+.fallbackIcon {
+  width: 56%;
+  height: 56%;
+}
+
+.fallbackIcon [data-profile-body],
+.fallbackIcon [data-profile-head] {
+  stroke: currentColor;
+}
+
+.fallbackIcon [data-profile-head] {
+  opacity: 0.72;
+}
+
+.hasImage {
+  background: var(--surface-secondary);
+}

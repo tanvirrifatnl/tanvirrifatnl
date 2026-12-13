@@ -1,0 +1,737 @@
+.main {
+  background: var(--bg-primary);
+  color: var(--text-title);
+}
+
+.page {
+  padding: calc(var(--header-height) + var(--space-16)) 0 var(--space-24);
+}
+
+/* ---------- Breadcrumb ---------- */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-150) var(--ease-out);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-top: var(--space-5);
+}
+
+.heading {
+  max-width: 760px;
+}
+
+.eyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+  font-size: 10.5px;
+  font-weight: var(--font-medium);
+  letter-spacing: 0.1em;
+}
+
+.title {
+  margin: var(--space-4) 0 10px;
+  font-family:
+    "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  font-size: clamp(38px, 5.2vw, 66px);
+  font-weight: var(--font-regular);
+  letter-spacing: -0.022em;
+  line-height: 1.02;
+}
+
+.address {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-full);
+  font-size: 13.5px;
+  font-weight: var(--font-medium);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--duration-150) var(--ease-out),
+    border-color var(--duration-150) var(--ease-out),
+    color var(--duration-150) var(--ease-out);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.solid {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+}
+
+.solid:hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+}
+
+.outline {
+  border: 1px solid var(--border-primary);
+  background: transparent;
+  color: var(--text-title);
+}
+
+.outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.isSaved {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--gray-900);
+}
+
+.isSaved:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 85%, #000);
+  background: color-mix(in srgb, var(--color-accent) 85%, #000);
+}
+
+.button:focus-visible {
+  outline: var(--ring-width) solid var(--ring-color);
+  outline-offset: var(--ring-offset-width);
+}
+
+.saveError {
+  margin: var(--space-4) 0 0;
+  color: var(--color-danger-dark);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Stats strip ---------- */
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  margin: var(--space-6) 0 0;
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--border-primary);
+  border-bottom: 1px solid var(--border-primary);
+  list-style: none;
+}
+
+.stat {
+  flex: 1 1 0;
+  min-width: 150px;
+  padding: 0 24px;
+  border-left: 1px solid var(--border-primary);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.statIcon {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-secondary);
+}
+
+.statLabel {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.statValue {
+  display: block;
+  margin-top: 6px;
+  font-family:
+    "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  font-size: 23px;
+  font-weight: var(--font-regular);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Body ---------- */
+
+.bodyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  align-items: start;
+  gap: 56px;
+  margin-top: var(--space-16);
+}
+
+.content {
+  min-width: 0;
+}
+
+.section {
+  margin-bottom: var(--space-16);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-5);
+  font-family:
+    "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  font-size: clamp(28px, 3.1vw, 40px);
+  font-weight: var(--font-regular);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+/* ---------- Description (clamp + fade + read more) ---------- */
+
+.descriptionWrap {
+  position: relative;
+}
+
+.description {
+  margin: 0;
+  color: var(--text-body);
+  font-size: 15.5px;
+  line-height: 1.78;
+  white-space: pre-line;
+}
+
+.descriptionClamped {
+  max-height: calc(1.78em * 5);
+  overflow: hidden;
+}
+
+.descriptionFade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 5.5em;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--bg-primary) 88%
+  );
+  pointer-events: none;
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-4);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  transition: color var(--duration-150) var(--ease-out);
+}
+
+.readMore:hover {
+  color: var(--color-primary-hover);
+}
+
+.readMore svg {
+  transition: transform var(--duration-200) var(--ease-out);
+}
+
+.readMoreExpanded svg {
+  transform: rotate(180deg);
+}
+
+.readMore:focus-visible {
+  outline: var(--ring-width) solid var(--ring-color);
+  outline-offset: var(--ring-offset-width);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Details & Features ---------- */
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.detailCard {
+  padding: var(--space-6) var(--space-6);
+  border: none;
+  border-radius: 12px;
+  background: #F6F6F4;
+}
+
+.detailCard h3 {
+  margin: 0 0 var(--space-5);
+  color: var(--text-title);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.detailCard dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.detailRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.detailRow:first-child {
+  padding-top: 0;
+}
+
+.detailRow:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.detailRow dt {
+  color: var(--text-secondary);
+  flex: 1 1 auto;
+  font-weight: 400;
+}
+
+.detailRow dd {
+  margin: 0;
+  color: var(--text-title);
+  text-align: right;
+  font-weight: 500;
+  flex: 0 1 auto;
+}
+
+/* ---------- Live Map View ---------- */
+
+.mapSection {
+  margin-bottom: var(--space-16);
+}
+
+.mapHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.mapAddress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.mapWrapper {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  background: #EBEAE6;
+  filter: sepia(0.15) grayscale(0.2) contrast(0.95);
+}
+
+/* ---------- Related Properties ---------- */
+
+.relatedSection {
+  margin-top: var(--space-16);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--border-primary);
+  padding-bottom: var(--space-16);
+}
+
+.relatedHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-6));
+  display: grid;
+  gap: var(--space-4);
+}
+
+.priceCard {
+  padding: var(--space-6);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.priceLabel {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.price {
+  margin: 8px 0 0;
+  font-size: 42px;
+  font-weight: var(--font-regular);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text-title);
+}
+
+.priceSuffix {
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+}
+
+.rows {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--border-primary);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-secondary);
+  font-size: 13.5px;
+}
+
+.row span {
+  color: var(--text-secondary);
+}
+
+.row strong {
+  color: var(--text-title);
+  font-weight: var(--font-medium);
+  text-align: right;
+}
+
+/* ---------- Realtor block inside the price card ---------- */
+
+.realtorBlock {
+  padding-top: var(--space-6);
+}
+
+.realtorHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.realtorPhoto {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.realtorIdentity {
+  min-width: 0;
+}
+
+.realtorName {
+  margin: 0;
+  color: var(--text-title);
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.realtorRole {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.realtorList {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.realtorList li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-title);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.realtorList li svg {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.realtorList a {
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--duration-150) var(--ease-out);
+}
+
+.realtorList a:hover {
+  color: var(--color-primary);
+}
+
+.realtorCta {
+  width: 100%;
+  margin-top: var(--space-5);
+}
+
+/* ---------- REALTOR.ca branding card ---------- */
+
+.realtorCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  background: var(--surface-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.realtorBody {
+  min-width: 0;
+}
+
+.realtorBrandName {
+  margin: 0;
+  color: var(--text-title);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+}
+
+.realtorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  text-decoration: none;
+  transition: color var(--duration-150) var(--ease-out);
+}
+
+.realtorLink:hover {
+  color: var(--color-primary);
+}
+
+.brand {
+  flex: none;
+  line-height: 0;
+  opacity: 0.9;
+  transition: opacity var(--duration-150) var(--ease-out);
+}
+
+.brand:hover {
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .bodyGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: calc(var(--header-height) + var(--space-8)) 0 var(--space-20);
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .headerActions > * {
+    flex: 1 1 auto;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5) 0;
+  }
+
+  .stat {
+    min-width: 0;
+    padding: 0 var(--space-4);
+  }
+
+  .stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat:nth-child(even) {
+    border-left: 1px solid var(--border-primary);
+  }
+
+  .bodyGrid {
+    margin-top: var(--space-10);
+  }
+
+  .section {
+    margin-bottom: var(--space-12);
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .detailCard {
+    padding: var(--space-5);
+  }
+
+  .mapHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mapHeader .button {
+    width: 100%;
+  }
+
+  .mapWrapper {
+    height: 320px;
+  }
+
+  .relatedHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .relatedHeader .button {
+    width: 100%;
+  }
+
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .descriptionFade {
+    height: 4.5em;
+  }
+}

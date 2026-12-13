@@ -1,0 +1,121 @@
+/* ---- Empty ---- */
+
+.empty {
+  text-align: center;
+  padding: var(--space-6) 0;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* ---- Timeline ---- */
+
+.timeline {
+  display: grid;
+  gap: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-secondary);
+  transition: background 0.15s;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.link:hover .item {
+  background: var(--surface-hover);
+  margin: 0 calc(-1 * var(--space-3));
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+  border-radius: 6px;
+}
+
+/* ---- Dot ---- */
+
+.dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dot svg {
+  width: 14px;
+  height: 14px;
+}
+
+.saved .dot {
+  background: var(--color-danger-light);
+  color: var(--color-danger-dark);
+}
+
+.appointment .dot {
+  background: var(--color-info-light);
+  color: var(--color-info-dark);
+}
+
+.inquiry .dot {
+  background: var(--color-warning-light);
+  color: var(--color-warning-dark);
+}
+
+.bif .dot {
+  background: var(--color-success-light);
+  color: var(--color-success-dark);
+}
+
+/* ---- Body ---- */
+
+.body {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Time ---- */
+
+.time {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 3px;
+}

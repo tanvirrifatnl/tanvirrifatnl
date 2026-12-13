@@ -1,0 +1,125 @@
+.checkboxWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.payloadCheckboxField {
+  margin-bottom: var(--spacing-md);
+}
+
+.payloadCheckboxField .checkboxWrapper {
+  padding: 0;
+}
+
+.checkboxInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  cursor: pointer;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.checkboxBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 2px solid var(--input-border);
+  border-radius: 4px;
+  background-color: var(--input-bg);
+  flex-shrink: 0;
+  transition:
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.checkboxIcon {
+  width: 12px;
+  height: 12px;
+  color: white;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.labelText {
+  font-size: 14px;
+  color: var(--input-text);
+  font-weight: 500;
+}
+
+.required {
+  color: var(--danger);
+  margin-left: 4px;
+}
+
+/* Hover State */
+.checkboxInput:not(:disabled):hover + .checkboxLabel .checkboxBox {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Checked State */
+.checkboxInput:checked + .checkboxLabel .checkboxBox {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--shadow-focus);
+}
+
+.checkboxInput:checked + .checkboxLabel .checkboxIcon {
+  opacity: 1;
+}
+
+/* Focus State - NO BOX SHADOW */
+.checkboxInput:not(:disabled):focus + .checkboxLabel .checkboxBox {
+  border-color: var(--primary);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--shadow-focus);
+}
+
+/* Active State - NO BOX SHADOW */
+.checkboxInput:not(:disabled):active + .checkboxLabel .checkboxBox {
+  border-color: var(--primary);
+  transform: scale(0.95);
+}
+
+/* Disabled State */
+.checkboxInput:disabled + .checkboxLabel {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkboxInput:disabled + .checkboxLabel .checkboxBox {
+  background-color: var(--bg-tertiary);
+  cursor: not-allowed;
+}
+
+/* Dark Mode */
+html[data-theme='dark'] .checkboxBox {
+  border-color: var(--input-border);
+  background-color: var(--input-bg);
+}
+
+html[data-theme='dark'] .checkboxInput:not(:disabled):hover + .checkboxLabel .checkboxBox {
+  border-color: var(--primary);
+}
+
+html[data-theme='dark'] .checkboxInput:checked + .checkboxLabel .checkboxBox {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}

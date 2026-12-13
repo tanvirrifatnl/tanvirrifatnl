@@ -1,0 +1,196 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px var(--gutter-h);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--input-border);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--input-text);
+}
+
+.copyAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--input-text);
+  background: var(--bg-primary);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    color var(--duration-200) var(--ease-out),
+    border-color var(--duration-200) var(--ease-out),
+    background var(--duration-200) var(--ease-out);
+}
+
+.copyAllBtn:hover {
+  color: var(--text-link-hover);
+  border-color: var(--text-link-hover);
+  background: var(--surface-hover);
+}
+
+.section {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sectionTitle {
+  margin: 0;
+  padding: 16px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--input-muted);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--input-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectionTitleText {
+  flex-shrink: 0;
+}
+
+.sectionCopyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--input-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    color var(--duration-200) var(--ease-out),
+    border-color var(--duration-200) var(--ease-out),
+    background var(--duration-200) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.sectionCopyBtn:hover {
+  color: var(--text-link-hover);
+  border-color: var(--input-border);
+  background: var(--bg-primary);
+}
+
+.sectionBody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--input-border);
+  border-right: 1px solid var(--input-border);
+}
+
+.field:nth-last-child(-n + 2):nth-child(odd) {
+  border-bottom: none;
+}
+
+.field:last-child {
+  border-right: none;
+  border-bottom: none;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--input-muted);
+}
+
+.fieldValueRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fieldValue {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--input-text);
+  word-break: break-word;
+  cursor: pointer;
+  transition: color var(--duration-200) var(--ease-out);
+}
+
+.fieldValue:hover {
+  color: var(--text-link-hover);
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--input-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color var(--duration-200) var(--ease-out),
+    border-color var(--duration-200) var(--ease-out),
+    background var(--duration-200) var(--ease-out);
+  opacity: 0;
+}
+
+.fieldValueRow:hover .copyBtn,
+.copyBtnCopied {
+  opacity: 1;
+}
+
+.copyBtn:hover {
+  color: var(--text-link-hover);
+  border-color: var(--input-border);
+  background: var(--surface-hover);
+}
+
+.copyBtnCopied {
+  color: var(--color-success, #22c55e) !important;
+  border-color: var(--color-success, #22c55e) !important;
+  opacity: 1;
+}

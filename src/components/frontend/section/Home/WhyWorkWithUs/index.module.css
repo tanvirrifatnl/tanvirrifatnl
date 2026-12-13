@@ -1,0 +1,86 @@
+.section {
+  width: 100%;
+  background: var(--bg-primary);
+  padding: var(--space-24) 0;
+  color: var(--text-body);
+}
+
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-14);
+  align-items: start;
+}
+
+.card {
+  text-align: center;
+}
+
+.iconWrapper {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.iconWrapper svg {
+  width: 56px;
+  height: 56px;
+}
+
+.card h3 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--font-bold);
+  color: var(--text-heading);
+}
+
+.card p {
+  max-width: 340px;
+  margin: 0 auto;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .heading h2 {
+    font-size: var(--text-3xl);
+  }
+
+  .section {
+    padding: var(--space-14) 0 var(--space-16);
+  }
+}
+
+@media (max-width: 480px) {
+  .heading h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .heading p,
+  .card p {
+    font-size: var(--text-sm);
+  }
+
+  .card h3 {
+    font-size: var(--text-lg);
+  }
+}

@@ -1,0 +1,128 @@
+.heroSection {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: calc(100svh - clamp(32px, 4.4vw, 68px));
+  margin: clamp(16px, 2.2vw, 34px) clamp(16px, 2.1vw, 32px);
+  overflow: hidden;
+  border-radius: 16px;
+  background-image: url("/images/hero_bg.jpg");
+  background-size: cover;
+  background-position: center 54%;
+  text-align: start;
+  align-items: stretch;
+  color: var(--text-on-dark);
+}
+
+.heroSection::before,
+.heroSection::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.heroSection::before {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 39, 34, 0.82) 0%,
+      rgba(13, 39, 34, 0.54) 42%,
+      rgba(13, 39, 34, 0.14) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(13, 35, 32, 0.94) 0%,
+      rgba(13, 35, 32, 0.44) 48%,
+      rgba(13, 35, 32, 0.06) 100%
+    );
+}
+
+.heroSection::after {
+  background: linear-gradient(180deg, rgba(13, 35, 32, 0.18), transparent 30%);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  width: 100%;
+  min-height: calc(100svh - clamp(32px, 4.4vw, 68px));
+  padding: 180px 0 74px;
+}
+
+.heroContent {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  flex-direction: column;
+  max-width: 720px;
+  position: relative;
+  z-index: 6;
+}
+
+.heroContent > div {
+  max-width: 660px;
+  gap: 20px;
+}
+
+.heroContent h1 {
+  max-width: 660px;
+  font-size: clamp(56px, 6vw, 86px);
+}
+
+.heroContent > div p {
+  max-width: 540px;
+  font-size: clamp(18px, 1.65vw, 24px);
+  line-height: 1.55;
+}
+
+.heroAction {
+  min-height: 50px;
+  border-radius: 10px;
+}
+
+.heroNote {
+  margin: 22px 0 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+  .heroInner {
+    padding-top: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    min-height: calc(100svh - 20px);
+    margin: 10px;
+    border-radius: 14px;
+    background-position: 58% center;
+  }
+
+  .heroSection::before {
+    background: linear-gradient(
+      0deg,
+      rgba(13, 35, 32, 0.94) 0%,
+      rgba(13, 35, 32, 0.6) 52%,
+      rgba(13, 35, 32, 0.2) 100%
+    );
+  }
+
+  .heroInner {
+    min-height: calc(100svh - 20px);
+    padding: 144px 0 48px;
+  }
+
+  .heroContent h1 {
+    font-size: clamp(48px, 10vw, 70px);
+  }
+
+  .heroContent > div p {
+    font-size: 18px;
+  }
+}

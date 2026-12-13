@@ -1,0 +1,260 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  letter-spacing: var(--tracking-normal);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--duration-200) var(--ease-out),
+    border-color var(--duration-200) var(--ease-out),
+    color var(--duration-200) var(--ease-out),
+    box-shadow var(--duration-200) var(--ease-out),
+    transform var(--duration-200) var(--ease-out);
+}
+
+.button:focus-visible {
+  outline: var(--ring-width) solid var(--ring-color);
+  outline-offset: var(--ring-offset-width);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.animatedArrow {
+  display: inline-flex;
+  transition: transform var(--duration-200) var(--ease-out);
+}
+
+.animateArrow:hover .animatedArrow,
+.animateArrow:focus-visible .animatedArrow {
+  transform: translateX(4px);
+}
+
+.sm {
+  min-height: clamp(32px, 4.5vw, 42px);
+  padding: 0 clamp(10px, 2.5vw, 18px);
+}
+
+.md {
+  min-height: clamp(40px, 5.5vw, 52px);
+  padding: 0 clamp(14px, 3vw, 24px);
+}
+
+.lg {
+  min-height: clamp(48px, 6.5vw, 62px);
+  padding: 0 clamp(18px, 4vw, 32px);
+  font-size: clamp(var(--text-sm), 2.5vw, var(--text-base));
+}
+
+.icon {
+  width: clamp(40px, 5vw, 52px);
+  height: clamp(40px, 5vw, 52px);
+  padding: 0;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.primary:hover {
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
+}
+
+.secondary {
+  border-color: var(--btn-secondary-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+
+.secondary:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--btn-secondary-text);
+}
+
+.outline {
+  border-color: var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.outline:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--btn-ghost-text);
+}
+
+.ghost:hover {
+  background: var(--btn-ghost-hover);
+  color: var(--text-primary);
+}
+
+.danger {
+  background: var(--btn-danger-bg);
+  color: var(--btn-danger-text);
+}
+
+.danger:hover {
+  background: var(--btn-danger-hover);
+  color: var(--btn-danger-text);
+}
+
+.dark {
+  background: var(--gray-900);
+  color: var(--text-on-dark);
+}
+
+.dark:hover {
+  background: var(--gray-800);
+  color: var(--text-on-dark);
+}
+
+.light {
+  border-color: rgba(255, 255, 255, 0.88);
+  background: #fff;
+  color: #17243a;
+  box-shadow: 0 4px 12px rgba(8, 24, 45, 0.16);
+}
+
+.light:hover {
+  border-color: #fff;
+  background: #f3f6fa;
+  color: #17243a;
+  box-shadow: 0 7px 18px rgba(8, 24, 45, 0.22);
+}
+
+.light:active {
+  transform: translateY(0);
+}
+
+.shadowDefault.primary {
+  box-shadow: 0 12px 28px rgba(var(--color-primary-rgb), 0.22);
+}
+
+.shadowDefault.primary:hover {
+  box-shadow: 0 16px 34px rgba(var(--color-primary-rgb), 0.28);
+}
+
+.shadowDefault.secondary {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadowDefault.secondary:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.shadowDefault.outline:hover {
+  box-shadow: inset 0 0 0 1px var(--color-primary-border);
+}
+
+.shadowDefault.danger {
+  box-shadow: 0 12px 28px rgba(var(--color-danger-rgb), 0.22);
+}
+
+.shadowDefault.danger:hover {
+  box-shadow: 0 16px 34px rgba(var(--color-danger-rgb), 0.26);
+}
+
+.shadowDefault.dark {
+  box-shadow: var(--shadow-md);
+}
+
+.shadowDefault.dark:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadowNone,
+.shadowNone:hover {
+  box-shadow: none;
+}
+
+.shadowSm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadowSm:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.shadowMd {
+  box-shadow: var(--shadow-md);
+}
+
+.shadowMd:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadowLg {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadowLg:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.shadowXl {
+  box-shadow: var(--shadow-xl);
+}
+
+.shadowXl:hover {
+  box-shadow: var(--shadow-2xl);
+}
+
+.loading {
+  pointer-events: none;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin var(--duration-500) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .animatedArrow,
+  .spinner {
+    transition: none;
+    animation: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}

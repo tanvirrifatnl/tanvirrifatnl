@@ -1,0 +1,64 @@
+.section {
+  width: 100%;
+  padding: var(--space-24) 0;
+  background: var(--bg-primary);
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.title {
+  max-width: 620px;
+  margin-bottom: var(--space-10);
+  text-align: center;
+}
+
+/* width: 100% is the key fix: stops the grid shrinking inside the centered flex column */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-10);
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-12);
+}
+
+.emptyMessage {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  padding: var(--space-16) 0;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding: var(--space-12) 0;
+  }
+
+  .wrapper {
+    padding-inline: var(--space-4);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}

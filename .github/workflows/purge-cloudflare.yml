@@ -1,0 +1,44 @@
+name: Purge Cloudflare cache after production deploy
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  purge:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge public page cache
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ZONE_ID" ]; then
+            echo "CLOUDFLARE_API_TOKEN and CLOUDFLARE_ZONE_ID GitHub secrets are required." >&2
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json" \
+            --data '{"files":["https://www.tanvirrifatnl.ca/","https://www.tanvirrifatnl.ca/about","https://www.tanvirrifatnl.ca/contact","https://www.tanvirrifatnl.ca/blogs","https://www.tanvirrifatnl.ca/mortgage-calculator","https://www.tanvirrifatnl.ca/sold-properties"]}' \
+            | jq --exit-status '.success == true' >/dev/null
+
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            --header "Content-Type: application/json" \
+            --data '{"prefixes":["https://www.tanvirrifatnl.ca/blogs/","https://www.tanvirrifatnl.ca/sold-properties/"]}' \
+            | jq --exit-status '.success == true' >/dev/null
+
+          echo "Cloudflare public page cache purged."

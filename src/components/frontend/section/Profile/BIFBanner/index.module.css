@@ -1,0 +1,130 @@
+.banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-50);
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  opacity: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.ctaButton {
+  flex-shrink: 0;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.15);
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.closeButton:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.closeButton:focus-visible {
+  outline: var(--ring-width) solid rgba(255, 255, 255, 0.85);
+  outline-offset: var(--ring-offset-width);
+}
+
+.closeButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 640px) {
+  .banner {
+    right: var(--space-3);
+    bottom: max(var(--space-3), env(safe-area-inset-bottom));
+    left: var(--space-3);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 32px;
+    align-items: start;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+  }
+
+  .text {
+    font-size: var(--text-xs);
+    line-height: 1.45;
+  }
+
+  .ctaButton {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .closeButton {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) 32px;
+    column-gap: var(--space-2);
+  }
+
+  .icon {
+    display: none;
+  }
+
+  .text {
+    grid-column: 1;
+  }
+
+  .closeButton {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

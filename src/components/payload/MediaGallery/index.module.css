@@ -1,0 +1,122 @@
+.container {
+  font-family: inherit;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.uploadSection {
+  margin-bottom: 16px;
+}
+
+.dropzoneWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.dropzoneWrapperDisabled {
+  cursor: not-allowed;
+}
+
+.dropzoneInfo {
+  color: var(--theme-elevation-400, #999);
+  font-size: 0.95rem;
+}
+
+.note {
+  margin-top: 8px;
+  color: var(--theme-elevation-400, #999);
+  font-size: 0.9rem;
+}
+
+.errorMessage {
+  margin-top: 8px;
+  color: var(--theme-error-500, #e74c3c);
+  font-size: 0.9rem;
+}
+
+.emptyMessage {
+  color: var(--theme-elevation-400, #999);
+  font-style: italic;
+  padding: 20px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.card {
+  border: 1px solid var(--theme-elevation-200, #ddd);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--theme-input-bg, #fff);
+}
+
+.cardThumbnail {
+  border-color: var(--theme-success-500, #007bff);
+}
+
+.cardDragArea {
+  cursor: grab;
+  line-height: 0;
+}
+
+.cardImage {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+}
+
+.cardPlaceholder {
+  width: 100%;
+  height: 130px;
+  background: var(--theme-elevation-50, #f5f5f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--theme-elevation-400, #999);
+}
+
+.cardControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-top: 1px solid var(--theme-elevation-100, #eee);
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+}
+
+.starButton {
+  font-size: 18px;
+}
+
+.starActive {
+  color: var(--theme-warning-500, #f5a623);
+}
+
+.starInactive {
+  color: var(--theme-elevation-300, #ccc);
+}
+
+.removeButton {
+  font-size: 16px;
+  color: var(--theme-error-500, #e74c3c);
+}

@@ -1,0 +1,84 @@
+name: ddf-sync
+
+on:
+  schedule:
+    - cron: "0 * * * *"    # Hourly execution
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Full resync"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ddf-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Auto-Detect Package Manager & Install Dependencies
+        shell: bash
+        run: |
+          if [ -f "pnpm-lock.yaml" ]; then
+            echo "📦 Detected pnpm project"
+            npm install -g pnpm > /dev/null 2>&1
+            pnpm install --frozen-lockfile
+          elif [ -f "yarn.lock" ]; then
+            echo "📦 Detected Yarn project"
+            yarn install --frozen-lockfile
+          else
+            echo "📦 Detected npm project"
+            npm ci || npm install
+          fi
+
+      - name: Run DDF Sync with Auto-Retry Protection
+        shell: bash
+        env:
+          DATABASE_URL_DIRECT: ${{ secrets.DATABASE_URL_DIRECT }}
+          DDF_CLIENT_ID: ${{ secrets.DDF_CLIENT_ID }}
+          DDF_CLIENT_SECRET: ${{ secrets.DDF_CLIENT_SECRET }}
+          REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: |
+          # Dynamically determine if a full resync was requested manually
+          FULL_FLAG=""
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ] && [ "${{ github.event.inputs.full }}" == "true" ]; then
+            FULL_FLAG="--full"
+          fi
+
+          echo "🚀 Initiating DDF Sync (Mode: ${FULL_FLAG:-incremental})..."
+
+          # Auto-retry loop (up to 3 attempts to survive transient API/DB blips)
+          max_attempts=3
+          attempt=1
+          success=false
+
+          while [ $attempt -le $max_attempts ]; do
+            echo "🔄 Sync attempt $attempt of $max_attempts..."
+
+            if npx tsx scripts/ddf-sync.ts $FULL_FLAG; then
+              success=true
+              echo "✅ DDF Sync completed successfully!"
+              break
+            else
+              echo "⚠️ Attempt $attempt failed. Waiting 15 seconds before retrying..."
+              attempt=$((attempt + 1))
+              sleep 15
+            fi
+          done
+
+          if [ "$success" = false ]; then
+            echo "💥 Error: All $max_attempts sync attempts failed."
+            exit 1
+          fi
