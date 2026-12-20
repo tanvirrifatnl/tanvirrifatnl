@@ -41,7 +41,7 @@ create table if not exists listings (
   standard_status   text,
   full_record       jsonb,
 
-  next_open_house   jsonb,                      -- {date,start,end} or null
+  next_open_house   text,                       -- JSON string {date,start,end} or null
   synced_at         timestamptz not null default now()
 );
 

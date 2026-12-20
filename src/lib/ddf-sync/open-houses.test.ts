@@ -1,7 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchUpcomingOpenHouses } from "./open-houses";
+import {
+  fetchUpcomingOpenHouses,
+  OPEN_HOUSE_UPDATE_SQL,
+} from "./open-houses";
 
 describe("fetchUpcomingOpenHouses", () => {
+  it("updates the deployed text column without comparing text to jsonb", () => {
+    expect(OPEN_HOUSE_UPDATE_SQL).toContain(
+      "set next_open_house = data.value",
+    );
+    expect(OPEN_HOUSE_UPDATE_SQL).toContain(
+      "l.next_open_house is distinct from data.value",
+    );
+    expect(OPEN_HOUSE_UPDATE_SQL).not.toContain("data.value::jsonb");
+  });
+
   it("requests only the supplied listing keys in bounded batches", async () => {
     const listingKeys = Array.from({ length: 21 }, (_, index) => `NL-${index}`);
     const fetchPage = vi.fn(async (_path: string) => ({ value: [] }));

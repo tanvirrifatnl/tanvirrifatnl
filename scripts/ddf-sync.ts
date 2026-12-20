@@ -8,7 +8,10 @@
 import pg from "pg";
 import { ddfFetch } from "../src/lib/ddf";
 import { NL_PROVINCE_FILTER } from "../src/lib/properties/query";
-import { fetchUpcomingOpenHouses } from "../src/lib/ddf-sync/open-houses";
+import {
+  fetchUpcomingOpenHouses,
+  OPEN_HOUSE_UPDATE_SQL,
+} from "../src/lib/ddf-sync/open-houses";
 import {
   fetchChangedProperties,
   fetchReplicationMasterKeys,
@@ -241,17 +244,10 @@ async function syncOpenHouses(db: pg.Client): Promise<number> {
   const entries = [...ohByKey.entries()];
 
   const updated = entries.length
-    ? await db.query(
-        `update listings as l
-         set next_open_house = data.value::jsonb
-         from unnest($1::text[], $2::text[]) as data(listing_key, value)
-         where l.listing_key = data.listing_key
-           and l.next_open_house is distinct from data.value::jsonb`,
-        [
-          entries.map(([key]) => key),
-          entries.map(([, openHouse]) => JSON.stringify(openHouse)),
-        ],
-      )
+    ? await db.query(OPEN_HOUSE_UPDATE_SQL, [
+        entries.map(([key]) => key),
+        entries.map(([, openHouse]) => JSON.stringify(openHouse)),
+      ])
     : null;
   const cleared = await db.query(
     `update listings set next_open_house = null

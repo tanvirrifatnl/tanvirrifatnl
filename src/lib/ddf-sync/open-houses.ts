@@ -21,6 +21,12 @@ type FetchPage = (path: string) => Promise<OpenHousePage>;
 
 const DAY_MS = 86_400_000;
 
+export const OPEN_HOUSE_UPDATE_SQL = `update listings as l
+  set next_open_house = data.value
+  from unnest($1::text[], $2::text[]) as data(listing_key, value)
+  where l.listing_key = data.listing_key
+    and l.next_open_house is distinct from data.value`;
+
 function text(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
